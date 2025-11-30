@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>System Console</title>
+<style>
+    body {
+        background: black;
+        color: #00ff00;
+        font-family: monospace;
+        padding: 20px;
+        font-size: 16px;
+    }
+    #console {
+        white-space: pre-wrap;
+    }
+</style>
+</head>
+
+<body>
+<div id="console"></div>
+
+<script>
+// Text lines that will appear one by one
+const lines = [
+    "[BOOT] Initializing system modules...",
+    "[SYS] Loading kernel helpers...",
+    "[NET] Opening encrypted channels...",
+    "[NET] Probing connected devices...",
+    "[SCAN] 192.168.1.2 - OK",
+    "[SCAN] 192.168.1.7 - OK",
+    "[SCAN] 192.168.1.19 - Secure",
+    "[INFO] Running integrity checks...",
+    "[INFO] System integrity verified.",
+    "[DONE] Operation completed successfully."
+];
+
+let index = 0;
+
+// Function to print a line every few milliseconds
+function printLine() {
+    if (index < lines.length) {
+        document.getElementById("console").innerText += lines[index] + "\n";
+        index++;
+        setTimeout(printLine, 300 + Math.random() * 300);
+    }
+}
+
+// Start the effect
+printLine();
+</script>
+</body>
+</html>
